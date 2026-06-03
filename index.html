@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Brew — Artisan Coffee & Café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       CSS CUSTOM PROPERTIES — Edit here to retheme the site
+    ========================================================= */
+    :root {
+      --espresso:     #1C0F09;
+      --dark-roast:   #2C1A0E;
+      --mahogany:     #4A2112;
+      --caramel:      #A05C2C;
+      --honey:        #C88B45;
+      --cream:        #F5ECD8;
+      --latte:        #EDD9B5;
+      --off-white:    #FAF6EF;
+      --warm-white:   #FFFDF9;
+      --accent-green: #3D5A3E;
+      --text-dark:    #1C0F09;
+      --text-mid:     #5C3A1E;
+      --text-light:   #9A7355;
+      --border:       rgba(160, 92, 44, 0.18);
+      --shadow-sm:    0 2px 12px rgba(28, 15, 9, 0.08);
+      --shadow-md:    0 8px 40px rgba(28, 15, 9, 0.14);
+      --shadow-lg:    0 20px 60px rgba(28, 15, 9, 0.20);
+      --radius-sm:    6px;
+      --radius-md:    14px;
+      --radius-lg:    28px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Lato', 'Helvetica Neue', sans-serif;
+      --font-accent:  'Cormorant Garamond', Georgia, serif;
+      --transition:   0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* =========================================================
+       RESET & BASE
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+    /* =========================================================
+       UTILITY CLASSES
+    ========================================================= */
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 1rem;
+    }
+    .section-tag::before { content: '— '; }
+    .section-tag::after  { content: ' —'; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--espresso);
+    }
+    .section-title em { font-style: italic; color: var(--caramel); }
+    .section-subtitle {
+      font-family: var(--font-accent);
+      font-size: 1.15rem;
+      color: var(--text-mid);
+      margin-top: 0.75rem;
+      max-width: 520px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.8rem;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--cream);
+    }
+    .btn-primary:hover {
+      background: var(--mahogany);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(28,15,9,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--espresso);
+      border: 2px solid var(--espresso);
+    }
+    .btn-outline:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+    .btn-cream {
+      background: var(--cream);
+      color: var(--espresso);
+    }
+    .btn-cream:hover {
+      background: var(--latte);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(28,15,9,0.2);
+    }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* Scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(28, 15, 9, 0.97);
+      backdrop-filter: blur(12px);
+      padding: 0.75rem 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--honey);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo-text span { color: var(--honey); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 236, 216, 0.8);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--honey);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .nav-links a:hover { color: var(--honey); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { margin-left: 1rem; }
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--espresso);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .mobile-menu.open {
+      display: flex;
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--cream);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--honey); }
+
+    /* =========================================================
+       HERO SECTION
+    ========================================================= */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.38;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.05); }
+      to   { transform: scale(1.12); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(28, 15, 9, 0.88) 0%,
+        rgba(44, 26, 14, 0.65) 50%,
+        rgba(74, 33, 18, 0.45) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(200, 139, 69, 0.18);
+      border: 1px solid rgba(200, 139, 69, 0.4);
+      color: var(--honey);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: var(--honey); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--honey); display: block; }
+    .hero-desc {
+      font-family: var(--font-accent);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: rgba(245, 236, 216, 0.78);
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(245,236,216,0.5);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 2;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(245,236,216,0.4), transparent);
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* Stats strip */
+    .hero-stats {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      background: rgba(28,15,9,0.85);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(200, 139, 69, 0.2);
+    }
+    .hero-stats-inner {
+      display: flex;
+      justify-content: space-around;
+      padding: 1.4rem 0;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--honey);
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,236,216,0.55);
+      margin-top: 0.2rem;
+    }
+
+    /* =========================================================
+       ABOUT SECTION
+    ========================================================= */
+    #about {
+      padding: 8rem 0;
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: 'SINCE\A1998';
+      white-space: pre;
+      position: absolute;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 9rem;
+      font-weight: 800;
+      color: rgba(160,92,44,0.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-images {
+      position: relative;
+    }
+    .about-img-main {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-img-main img {
+      height: 100%;
+      transition: transform 0.8s ease;
+    }
+    .about-img-main:hover img { transform: scale(1.04); }
+    .about-img-small {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 55%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      box-shadow: var(--shadow-lg);
+      border: 5px solid var(--warm-white);
+    }
+    .about-img-small img { height: 100%; }
+    .about-badge {
+      position: absolute;
+      top: 2rem;
+      left: -1.5rem;
+      background: var(--honey);
+      color: var(--espresso);
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      min-width: 100px;
+    }
+    .about-badge-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .about-badge-text {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+    .about-text { }
+    .about-features {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+    .about-feature-icon {
+      width: 38px; height: 38px;
+      background: rgba(160,92,44,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .about-feature-text h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 0.2rem;
+    }
+    .about-feature-text p {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+    .about-cta { margin-top: 2.5rem; display: flex; align-items: center; gap: 1.5rem; }
+    .about-signature {
+      font-family: var(--font-accent);
+      font-size: 1rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+    .about-signature strong { display: block; font-family: var(--font-display); font-size: 1.1rem; color: var(--caramel); font-style: normal; font-weight: 600; }
+
+    /* =========================================================
+       MENU SECTION
+    ========================================================= */
+    #menu {
+      padding: 8rem 0;
+      background: var(--warm-white);
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .menu-header .section-subtitle { margin: 0.75rem auto 0; }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .menu-tab {
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+      background: transparent;
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .menu-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(160,92,44,0.3);
+    }
+    .menu-card-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+    }
+    .menu-card-img img {
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+    .menu-card:hover .menu-card-img img { transform: scale(1.07); }
+    .menu-card-badge {
+      position: absolute;
+      top: 0.75rem; right: 0.75rem;
+      background: var(--honey);
+      color: var(--espresso);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.65rem;
+      border-radius: 2px;
+    }
+    .menu-card-body { padding: 1.3rem 1.5rem 1.5rem; }
+    .menu-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 0.4rem;
+    }
+    .menu-card-body p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-price {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--caramel);
+    }
+    .menu-add-btn {
+      width: 34px; height: 34px;
+      background: var(--espresso);
+      color: var(--cream);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      transition: all var(--transition);
+      line-height: 1;
+    }
+    .menu-add-btn:hover { background: var(--honey); color: var(--espresso); transform: scale(1.1); }
+
+    /* =========================================================
+       GALLERY SECTION
+    ========================================================= */
+    #gallery {
+      padding: 8rem 0;
+      background: var(--espresso);
+      overflow: hidden;
+    }
+    .gallery-header { text-align: center; margin-bottom: 3.5rem; }
+    .gallery-header .section-tag { color: var(--honey); }
+    .gallery-header .section-title { color: var(--cream); }
+    .gallery-header .section-subtitle { color: rgba(245,236,216,0.6); margin: 0 auto; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(3, 200px);
+      gap: 0.8rem;
+    }
+    .g-item {
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      position: relative;
+    }
+    .g-item img { height: 100%; transition: transform 0.6s ease, opacity 0.4s ease; }
+    .g-item:hover img { transform: scale(1.08); }
+    .g-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(28,15,9,0);
+      transition: background 0.4s ease;
+    }
+    .g-item:hover::after { background: rgba(28,15,9,0.25); }
+    .g1 { grid-column: 1 / 6; grid-row: 1 / 3; }
+    .g2 { grid-column: 6 / 9; grid-row: 1 / 2; }
+    .g3 { grid-column: 9 / 13; grid-row: 1 / 2; }
+    .g4 { grid-column: 6 / 10; grid-row: 2 / 4; }
+    .g5 { grid-column: 10 / 13; grid-row: 2 / 3; }
+    .g6 { grid-column: 1 / 6; grid-row: 3 / 4; }
+    .g7 { grid-column: 10 / 13; grid-row: 3 / 4; }
+
+    /* =========================================================
+       SPECIAL OFFERS SECTION
+    ========================================================= */
+    #offers {
+      padding: 8rem 0;
+      background: var(--off-white);
+    }
+    .offers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .offer-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .offer-card-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .offer-card-bg img { height: 100%; }
+    .offer-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,15,9,0.92) 0%, rgba(28,15,9,0.4) 50%, transparent 100%);
+    }
+    .offer-card-content {
+      position: relative;
+      z-index: 1;
+      padding: 2rem;
+    }
+    .offer-tag {
+      display: inline-block;
+      background: var(--honey);
+      color: var(--espresso);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+      margin-bottom: 0.8rem;
+    }
+    .offer-card-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+    .offer-card-content p {
+      font-size: 0.88rem;
+      color: rgba(245,236,216,0.75);
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+    .offer-price {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .offer-price-new {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--honey);
+    }
+    .offer-price-old {
+      font-size: 1rem;
+      color: rgba(245,236,216,0.45);
+      text-decoration: line-through;
+    }
+    /* Featured Item — full width */
+    .offer-featured {
+      grid-column: 1 / -1;
+      min-height: 320px;
+      display: flex;
+      align-items: stretch;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .offer-featured-img {
+      flex: 1;
+      position: relative;
+    }
+    .offer-featured-img img { height: 100%; }
+    .offer-featured-body {
+      flex: 1;
+      background: var(--espresso);
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .offer-featured-body .section-tag { color: var(--honey); }
+    .offer-featured-body h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin: 0.5rem 0 1rem;
+      line-height: 1.2;
+    }
+    .offer-featured-body p {
+      font-size: 0.92rem;
+      color: rgba(245,236,216,0.7);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .offer-timer {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .timer-unit {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(200,139,69,0.3);
+      border-radius: 6px;
+      padding: 0.5rem 0.7rem;
+      text-align: center;
+      min-width: 54px;
+    }
+    .timer-unit .num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--honey);
+      display: block;
+    }
+    .timer-unit .lbl {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,236,216,0.4);
+    }
+
+    /* =========================================================
+       TESTIMONIALS SECTION
+    ========================================================= */
+    #testimonials {
+      padding: 8rem 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    #testimonials::before {
+      content: '"';
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: 30rem;
+      font-weight: 800;
+      color: rgba(160,92,44,0.05);
+      top: -6rem;
+      left: -3rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .testimonials-header { text-align: center; margin-bottom: 4rem; }
+    .testimonials-header .section-subtitle { margin: 0 auto; }
+    .testimonials-track-wrap { overflow: hidden; }
+    .testimonials-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .testimonial-card {
+      min-width: calc(33.333% - 1rem);
+      background: var(--warm-white);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(160,92,44,0.1);
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .stars { color: var(--honey); font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .testimonial-text {
+      font-family: var(--font-accent);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--honey);
+      flex-shrink: 0;
+    }
+    .author-avatar img { height: 100%; }
+    .author-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+    .author-handle {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+    .testimonials-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .t-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--text-mid);
+      transition: all var(--transition);
+    }
+    .t-btn:hover { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+    .t-dots { display: flex; gap: 0.5rem; }
+    .t-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(160,92,44,0.25);
+      transition: all var(--transition);
+    }
+    .t-dot.active { background: var(--caramel); width: 24px; border-radius: 4px; }
+
+    /* =========================================================
+       CONTACT SECTION
+    ========================================================= */
+    #contact {
+      padding: 8rem 0;
+      background: var(--dark-roast);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact-info .section-tag { color: var(--honey); }
+    .contact-info .section-title { color: var(--cream); }
+    .contact-info .section-subtitle { color: rgba(245,236,216,0.6); }
+    .contact-details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,139,69,0.12);
+      border: 1px solid rgba(200,139,69,0.25);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text h4 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--honey);
+      margin-bottom: 0.3rem;
+      letter-spacing: 0.05em;
+    }
+    .contact-item-text p {
+      font-size: 0.9rem;
+      color: rgba(245,236,216,0.65);
+      line-height: 1.6;
+    }
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,139,69,0.15);
+      border-radius: var(--radius-md);
+      padding: 2.5rem;
+    }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,236,216,0.5);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,139,69,0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(245,236,216,0.25); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--honey); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23c88b45' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+    .form-group select option { background: var(--dark-roast); }
+    .form-submit { margin-top: 0.5rem; }
+    .form-note {
+      font-size: 0.78rem;
+      color: rgba(245,236,216,0.4);
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    #footer {
+      background: var(--espresso);
+      padding: 4rem 0 2rem;
+      border-top: 1px solid rgba(200,139,69,0.15);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(200,139,69,0.1);
+    }
+    .footer-brand .nav-logo-text { font-size: 1.5rem; }
+    .footer-tagline {
+      font-family: var(--font-accent);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: rgba(245,236,216,0.5);
+      margin: 1rem 0 1.5rem;
+      line-height: 1.7;
+    }
+    .footer-socials { display: flex; gap: 0.7rem; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,139,69,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: rgba(245,236,216,0.6);
+      transition: all var(--transition);
+    }
+    .social-btn:hover { background: var(--honey); color: var(--espresso); border-color: var(--honey); }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.05em;
+    }
+    .footer-col ul li {
+      margin-bottom: 0.65rem;
+    }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(245,236,216,0.5);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--honey); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(245,236,216,0.3);
+    }
+    .footer-copy span { color: var(--honey); }
+    .footer-bottom-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-bottom-links a {
+      font-size: 0.78rem;
+      color: rgba(245,236,216,0.3);
+      transition: color var(--transition);
+    }
+    .footer-bottom-links a:hover { color: var(--honey); }
+
+    /* =========================================================
+       BACK TO TOP
+    ========================================================= */
+    #back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px; height: 44px;
+      background: var(--honey);
+      color: var(--espresso);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all var(--transition);
+      z-index: 900;
+    }
+    #back-top.visible { opacity: 1; pointer-events: all; }
+    #back-top:hover { background: var(--caramel); transform: translateY(-3px); }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+      .about-img-small { width: 45%; }
+      .offers-grid { grid-template-columns: 1fr; }
+      .offer-featured { flex-direction: column; }
+      .offer-featured-img { min-height: 280px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 180px); }
+      .g1 { grid-column: 1/4; grid-row: 1/3; }
+      .g2 { grid-column: 4/7; grid-row: 1/2; }
+      .g3 { grid-column: 4/7; grid-row: 2/3; }
+      .g4 { grid-column: 1/4; grid-row: 3/5; }
+      .g5 { grid-column: 4/7; grid-row: 3/4; }
+      .g6 { grid-column: 4/7; grid-row: 4/5; }
+      .g7 { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats-inner { flex-wrap: wrap; gap: 1rem; }
+      .about-features { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .testimonial-card { min-width: calc(100% - 1rem); }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .g1,.g2,.g3,.g4,.g5,.g6 { grid-column: auto; grid-row: auto; aspect-ratio: 1; }
+      .g7 { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.5rem; }
+      .hero-actions { flex-direction: column; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .about-img-small { display: none; }
+      .about-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVBAR
+  ========================================================= -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo" aria-label="Velvet Brew Home">
+        <div class="nav-logo-icon">☕</div>
+        <span class="nav-logo-text">Velvet <span>Brew</span></span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-cream nav-cta">Reserve a Table</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation">
+    <a href="#about"   onclick="closeMobileMenu()">About</a>
+    <a href="#menu"    onclick="closeMobileMenu()">Menu</a>
+    <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+    <a href="#offers"  onclick="closeMobileMenu()">Offers</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+    <a href="#contact" class="btn btn-cream" onclick="closeMobileMenu()">Reserve a Table</a>
+  </div>
+
+  <!-- =========================================================
+       HERO
+  ========================================================= -->
+  <section id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span></span> Artisan Coffee &amp; Café — Est. 1998
+      </div>
+      <h1 class="hero-title">
+        Where Every Sip
+        <em>Tells a Story.</em>
+      </h1>
+      <p class="hero-desc">
+        Handcrafted brews, slow-roasted single-origins, and a warm corner of the world that feels like home — welcome to Velvet Brew.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-cream">Explore Our Menu</a>
+        <a href="#about" class="btn btn-outline" style="color:var(--cream);border-color:rgba(245,236,216,0.4);">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Quick stats">
+      <div class="hero-stats-inner container">
+        <div class="stat-item"><div class="stat-number">12K+</div><div class="stat-label">Happy Guests</div></div>
+        <div class="stat-item"><div class="stat-number">48</div><div class="stat-label">Signature Drinks</div></div>
+        <div class="stat-item"><div class="stat-number">26</div><div class="stat-label">Years of Craft</div></div>
+        <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Organic Beans</div></div>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- =========================================================
+       ABOUT
+  ========================================================= -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Images -->
+        <div class="about-images reveal-left">
+          <div class="about-badge">
+            <div class="about-badge-num">26</div>
+            <div class="about-badge-text">Years of<br>Craft</div>
+          </div>
+          <div class="about-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800&q=80"
+              alt="Barista crafting coffee" loading="lazy" />
+          </div>
+          <div class="about-img-small">
+            <img
+              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+              alt="Coffee beans" loading="lazy" />
+          </div>
+        </div>
+        <!-- Text -->
+        <div class="about-text reveal-right">
+          <span class="section-tag">Our Story</span>
+          <h2 class="section-title">More Than Coffee —<br><em>A Way of Life.</em></h2>
+          <p class="section-subtitle">
+            Born in a tiny corner of the old city, Velvet Brew grew from a single espresso machine and a love for the ritual of great coffee.
+          </p>
+          <p style="margin-top:1.5rem;font-size:0.95rem;color:var(--text-mid);line-height:1.8;">
+            We source our beans directly from small farms in Ethiopia, Colombia, and Guatemala — building relationships, not just supply chains. Every cup is a product of that care: freshly roasted, expertly pulled, served by people who genuinely love what they do.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">🌿</div>
+              <div class="about-feature-text">
+                <h4>Farm Direct</h4>
+                <p>Beans sourced directly from certified sustainable farms.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">🔥</div>
+              <div class="about-feature-text">
+                <h4>Fresh Roasted</h4>
+                <p>Small-batch roasted in-house every morning.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">🍳</div>
+              <div class="about-feature-text">
+                <h4>House Kitchen</h4>
+                <p>All pastries and food crafted in our kitchen, daily.</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">♻️</div>
+              <div class="about-feature-text">
+                <h4>Eco Conscious</h4>
+                <p>Compostable packaging, zero-waste kitchen since 2019.</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-cta">
+            <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+            <div class="about-signature">
+              <strong>— Maya Desai</strong>
+              Founder &amp; Head Roaster
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MENU
+  ========================================================= -->
+  <section id="menu">
+    <div class="container">
+      <div class="menu-header reveal">
+        <span class="section-tag">Our Menu</span>
+        <h2 class="section-title">Crafted for <em>Every Craving</em></h2>
+        <p class="section-subtitle">From velvety espresso to hearty brunch plates — every item made with intention.</p>
+      </div>
+      <!-- Category tabs -->
+      <div class="menu-tabs" role="tablist">
+        <button class="menu-tab active" data-cat="all"    role="tab" aria-selected="true" >All Items</button>
+        <button class="menu-tab"        data-cat="coffee" role="tab" aria-selected="false">Coffee</button>
+        <button class="menu-tab"        data-cat="drink"  role="tab" aria-selected="false">Cold Drinks</button>
+        <button class="menu-tab"        data-cat="food"   role="tab" aria-selected="false">Food</button>
+        <button class="menu-tab"        data-cat="pastry" role="tab" aria-selected="false">Pastries</button>
+      </div>
+      <!-- Cards -->
+      <div class="menu-grid" id="menuGrid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GALLERY
+  ========================================================= -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <span class="section-tag">Gallery</span>
+        <h2 class="section-title" style="color:var(--cream);">Life Inside <em>Velvet Brew</em></h2>
+        <p class="section-subtitle" style="color:rgba(245,236,216,0.6);margin:0 auto;">A glimpse of the moments, flavours, and warmth that make us who we are.</p>
+      </div>
+    </div>
+    <div class="gallery-grid" style="width:90%;max-width:1200px;margin:0 auto;">
+      <div class="g-item g1"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80" alt="Café interior" loading="lazy" /></div>
+      <div class="g-item g2"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=80" alt="Latte art" loading="lazy" /></div>
+      <div class="g-item g3"><img src="https://images.unsplash.com/photo-1522992319-0365e5f11656?w=600&q=80" alt="Coffee and book" loading="lazy" /></div>
+      <div class="g-item g4"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=80" alt="Barista at work" loading="lazy" /></div>
+      <div class="g-item g5"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Espresso" loading="lazy" /></div>
+      <div class="g-item g6"><img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=900&q=80" alt="Pastries" loading="lazy" /></div>
+      <div class="g-item g7"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Coffee with friends" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SPECIAL OFFERS
+  ========================================================= -->
+  <section id="offers">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:0;">
+        <span class="section-tag">Special Offers</span>
+        <h2 class="section-title">Deals Worth <em>Savouring</em></h2>
+        <p class="section-subtitle" style="margin:0.75rem auto 0;">Limited-time offers crafted to delight.</p>
+      </div>
+      <div class="offers-grid">
+        <!-- Offer 1 -->
+        <div class="offer-card reveal">
+          <div class="offer-card-bg">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=80" alt="Morning combo" loading="lazy" />
+          </div>
+          <div class="offer-card-overlay"></div>
+          <div class="offer-card-content">
+            <span class="offer-tag">Breakfast</span>
+            <h3>Morning Ritual Combo</h3>
+            <p>Any espresso drink + a freshly baked croissant or muffin. The perfect start.</p>
+            <div class="offer-price">
+              <span class="offer-price-new">₹349</span>
+              <span class="offer-price-old">₹480</span>
+            </div>
+            <a href="#contact" class="btn btn-cream">Claim Offer</a>
+          </div>
+        </div>
+        <!-- Offer 2 -->
+        <div class="offer-card reveal" style="transition-delay:0.1s;">
+          <div class="offer-card-bg">
+            <img src="https://images.unsplash.com/photo-1523473827533-2a64d0d36748?w=700&q=80" alt="Happy hour drinks" loading="lazy" />
+          </div>
+          <div class="offer-card-overlay"></div>
+          <div class="offer-card-content">
+            <span class="offer-tag">Happy Hour</span>
+            <h3>Iced Drinks — Buy 1 Get 1</h3>
+            <p>Every weekday 3–6 PM. All cold brews, iced lattes &amp; frappes included.</p>
+            <div class="offer-price">
+              <span class="offer-price-new">BOGO</span>
+            </div>
+            <a href="#contact" class="btn btn-cream">Learn More</a>
+          </div>
+        </div>
+        <!-- Featured offer -->
+        <div class="offer-featured reveal" style="transition-delay:0.2s;">
+          <div class="offer-featured-img">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800&q=80" alt="Signature brew" loading="lazy" />
+          </div>
+          <div class="offer-featured-body">
+            <span class="section-tag">Limited Edition</span>
+            <h3>Monsoon Spice Cold Brew</h3>
+            <p>A seasonal masterpiece — our slow-steeped cold brew infused with cardamom, cinnamon, and a hint of black pepper. Available only while stocks last.</p>
+            <div class="offer-timer" id="offerTimer" aria-live="polite">
+              <div class="timer-unit"><span class="num" id="tDays">07</span><span class="lbl">Days</span></div>
+              <div class="timer-unit"><span class="num" id="tHours">14</span><span class="lbl">Hours</span></div>
+              <div class="timer-unit"><span class="num" id="tMins">28</span><span class="lbl">Mins</span></div>
+              <div class="timer-unit"><span class="num" id="tSecs">00</span><span class="lbl">Secs</span></div>
+            </div>
+            <a href="#contact" class="btn btn-cream">Order Now — ₹289</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TESTIMONIALS
+  ========================================================= -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-title">Loved by Our <em>Regulars</em></h2>
+        <p class="section-subtitle">Real words from the people who make Velvet Brew what it is.</p>
+      </div>
+      <div class="testimonials-track-wrap">
+        <div class="testimonials-track" id="testimonialTrack">
+          <!-- JS renders cards -->
+        </div>
+      </div>
+      <div class="testimonials-controls">
+        <button class="t-btn" id="tPrev" aria-label="Previous testimonial">&#8592;</button>
+        <div class="t-dots" id="tDots"></div>
+        <button class="t-btn" id="tNext" aria-label="Next testimonial">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CONTACT
+  ========================================================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Info -->
+        <div class="contact-info reveal-left">
+          <span class="section-tag">Find Us</span>
+          <h2 class="section-title">Come In,<br><em>Stay a While.</em></h2>
+          <p class="section-subtitle" style="color:rgba(245,236,216,0.6);">We'd love to see you. Whether it's a quick espresso or a lazy afternoon — the door's always open.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-item-text">
+                <h4>Location</h4>
+                <p>14 Hazratganj Lane, Near Clock Tower<br>Lucknow, Uttar Pradesh 226001</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div class="contact-item-text">
+                <h4>Hours</h4>
+                <p>Mon – Fri: 7:00 AM – 10:00 PM<br>Sat – Sun: 8:00 AM – 11:00 PM</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-item-text">
+                <h4>Phone</h4>
+                <p>+91 99000 12345<br>+91 99000 67890 (reservations)</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-item-text">
+                <h4>Email</h4>
+                <p>hello@velvetbrew.in<br>reservations@velvetbrew.in</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Form -->
+        <div class="contact-form reveal-right">
+          <h3>Reserve a Table or Send Us a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" name="fname" placeholder="Aryan" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" name="lname" placeholder="Sharma" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="aryan@example.com" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 9000000000" />
+              </div>
+              <div class="form-group">
+                <label for="guests">Number of Guests</label>
+                <select id="guests" name="guests">
+                  <option value="">Select…</option>
+                  <option>1 guest</option>
+                  <option>2 guests</option>
+                  <option>3–4 guests</option>
+                  <option>5–8 guests</option>
+                  <option>9+ guests (event)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Message or Special Requests</label>
+              <textarea id="message" name="message" placeholder="Let us know anything special — dietary needs, occasion, seating preference…"></textarea>
+            </div>
+            <div class="form-submit">
+              <button type="submit" class="btn btn-cream" style="width:100%;justify-content:center;">
+                Send Message
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+            <p class="form-note">We typically respond within 2 hours during business hours.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" style="margin-bottom:1rem;">
+            <div class="nav-logo-icon">☕</div>
+            <span class="nav-logo-text">Velvet <span>Brew</span></span>
+          </a>
+          <p class="footer-tagline">"A cup of coffee shared with a friend is happiness tasted and time well spent."</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+            <a href="#" class="social-btn" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#offers">Special Offers</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Menu Highlights</h4>
+          <ul>
+            <li><a href="#menu">Signature Espresso</a></li>
+            <li><a href="#menu">Cold Brew Series</a></li>
+            <li><a href="#menu">Brunch Plates</a></li>
+            <li><a href="#menu">Artisan Pastries</a></li>
+            <li><a href="#menu">Seasonal Specials</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <ul>
+            <li><a href="#">14 Hazratganj Lane, Lucknow</a></li>
+            <li><a href="tel:+919900012345">+91 99000 12345</a></li>
+            <li><a href="mailto:hello@velvetbrew.in">hello@velvetbrew.in</a></li>
+            <li><a href="#">Mon–Fri 7AM–10PM</a></li>
+            <li><a href="#">Sat–Sun 8AM–11PM</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2024 <span>Velvet Brew</span>. All rights reserved. Made with ☕ in Lucknow.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-top" aria-label="Back to top">↑</button>
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================= -->
+  <script>
+    // -------------------------------------------------------
+    // Menu Data
+    // -------------------------------------------------------
+    const menuItems = [
+      { name: 'The Velvet Espresso',     cat: 'coffee', price: '₹199', badge: 'Signature', desc: 'Double shot, silky crema, rich dark roast finish.',            img: 'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500&q=70' },
+      { name: 'Oat Honey Latte',         cat: 'coffee', price: '₹249', badge: 'Popular',   desc: 'Espresso, oat milk, and a drizzle of local honey.',            img: 'https://images.unsplash.com/photo-1522992319-0365e5f11656?w=500&q=70' },
+      { name: 'Pour Over — Ethiopian',   cat: 'coffee', price: '₹279', badge: null,         desc: 'Light roast single-origin, floral and citrus notes.',          img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=70' },
+      { name: 'Cardamom Cold Brew',      cat: 'coffee', price: '₹259', badge: 'New',        desc: 'Slow-steeped 18h, finished with cardamom syrup.',             img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=70' },
+      { name: 'Mango Sparkle Fizz',      cat: 'drink',  price: '₹199', badge: 'Seasonal',  desc: 'Alphonso mango, sparkling water, and fresh mint.',             img: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?w=500&q=70' },
+      { name: 'Matcha Rose Latte',       cat: 'drink',  price: '₹229', badge: null,         desc: 'Ceremonial matcha, oat milk, rose water, light sweetener.',    img: 'https://images.unsplash.com/photo-1536515461851-83be5cc9c576?w=500&q=70' },
+      { name: 'Avocado Toast Supreme',   cat: 'food',   price: '₹349', badge: 'Best Seller',desc: 'Sourdough, smashed avo, poached egg, chilli flakes, seeds.',   img: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=70' },
+      { name: 'Shakshuka & Bread',       cat: 'food',   price: '₹369', badge: null,         desc: 'Poached eggs in spiced tomato sauce, warm pita on the side.', img: 'https://images.unsplash.com/photo-1607247098731-95e49dcfa0f7?w=500&q=70' },
+      { name: 'Butter Croissant',        cat: 'pastry', price: '₹129', badge: 'Daily Fresh', desc: 'Laminated dough, baked golden every morning.',               img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=70' },
+      { name: 'Almond Kouign-Amann',     cat: 'pastry', price: '₹159', badge: null,         desc: 'Caramelised, flaky, and completely irresistible.',            img: 'https://images.unsplash.com/photo-1607920592519-e67fee468eb0?w=500&q=70' },
+      { name: 'Flat White',              cat: 'coffee', price: '₹219', badge: null,         desc: 'Ristretto with velvety steamed milk. Compact and intense.',   img: 'https://images.unsplash.com/photo-1521302200778-33500795e128?w=500&q=70' },
+      { name: 'Club Sandwich',           cat: 'food',   price: '₹329', badge: null,         desc: 'Triple decker with chicken, egg, lettuce, and mustard aioli.', img: 'https://images.unsplash.com/photo-1528736235302-52922df5c122?w=500&q=70' },
+    ];
+
+    function renderMenu(cat) {
+      const grid = document.getElementById('menuGrid');
+      const filtered = cat === 'all' ? menuItems : menuItems.filter(i => i.cat === cat);
+      grid.innerHTML = filtered.map(item => `
+        <div class="menu-card reveal">
+          <div class="menu-card-img">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            ${item.badge ? `<span class="menu-card-badge">${item.badge}</span>` : ''}
+          </div>
+          <div class="menu-card-body">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="menu-card-footer">
+              <span class="menu-price">${item.price}</span>
+              <button class="menu-add-btn" aria-label="Add ${item.name} to order" onclick="this.textContent='✓';this.style.background='var(--accent-green)';setTimeout(()=>{this.textContent='+';this.style.background=''},2000)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      // Trigger reveal for newly added cards
+      setTimeout(initReveal, 50);
+    }
+
+    // Tab switching
+    document.querySelectorAll('.menu-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        renderMenu(tab.dataset.cat);
+      });
+    });
+    renderMenu('all');
+
+    // -------------------------------------------------------
+    // Testimonials
+    // -------------------------------------------------------
+    const testimonials = [
+      { text: 'Velvet Brew is my daily ritual now. The pour-over here is something I look forward to every single morning — clean, complex, and comforting all at once.',  name: 'Priya Nair',       handle: 'Coffee Enthusiast', avatar: 'https://i.pravatar.cc/80?img=47' },
+      { text: 'I brought my parents here for Sunday brunch and they haven\'t stopped talking about the Shakshuka. The space itself feels so warm and thoughtfully designed.',       name: 'Rahul Srivastava',  handle: 'Regular Customer', avatar: 'https://i.pravatar.cc/80?img=12' },
+      { text: 'Best matcha latte in Lucknow, hands down. But honestly, it\'s the people that keep me coming back — Maya and the team genuinely care about your experience.',   name: 'Sneha Kapoor',      handle: 'Food Blogger',     avatar: 'https://i.pravatar.cc/80?img=32' },
+      { text: 'We hosted our team\'s offsite lunch here and it was flawless. They accommodated 14 people, every dish was stellar, and the service was attentive without being intrusive.',  name: 'Aarav Mehta',       handle: 'Startup Founder',  avatar: 'https://i.pravatar.cc/80?img=7'  },
+      { text: 'The butter croissant and cardamom cold brew is my non-negotiable order. I\'ve tried them both a dozen times and they\'re consistently perfect. That\'s the sign of real craft.',   name: 'Divya Iyer',        handle: 'Architect',        avatar: 'https://i.pravatar.cc/80?img=56' },
+    ];
+
+    let tIndex = 0;
+    const visibleCount = () => window.innerWidth < 768 ? 1 : 3;
+
+    function renderTestimonials() {
+      const track = document.getElementById('testimonialTrack');
+      const dots  = document.getElementById('tDots');
+      track.innerHTML = testimonials.map(t => `
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"${t.text}"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar"><img src="${t.avatar}" alt="${t.name}" loading="lazy" /></div>
+            <div>
+              <div class="author-name">${t.name}</div>
+              <div class="author-handle">${t.handle}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      const maxDots = testimonials.length - visibleCount() + 1;
+      dots.innerHTML = Array.from({ length: maxDots }, (_, i) =>
+        `<button class="t-dot${i===0?' active':''}" data-idx="${i}" aria-label="Testimonial ${i+1}"></button>`
+      ).join('');
+      dots.querySelectorAll('.t-dot').forEach(d => d.addEventListener('click', () => goToTestimonial(+d.dataset.idx)));
+    }
+
+    function goToTestimonial(i) {
+      const max = testimonials.length - visibleCount();
+      tIndex = Math.max(0, Math.min(i, max));
+      const cardW = document.querySelector('.testimonial-card')?.offsetWidth || 0;
+      const gap = 24;
+      document.getElementById('testimonialTrack').style.transform = `translateX(-${tIndex * (cardW + gap)}px)`;
+      document.querySelectorAll('.t-dot').forEach((d, idx) => d.classList.toggle('active', idx === tIndex));
+    }
+
+    document.getElementById('tPrev')?.addEventListener('click', () => goToTestimonial(tIndex - 1));
+    document.getElementById('tNext')?.addEventListener('click', () => goToTestimonial(tIndex + 1));
+    renderTestimonials();
+    window.addEventListener('resize', () => { renderTestimonials(); goToTestimonial(0); });
+
+    // -------------------------------------------------------
+    // Navbar scroll effect
+    // -------------------------------------------------------
+    const navbar = document.getElementById('navbar');
+    const backTop = document.getElementById('back-top');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      backTop.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // -------------------------------------------------------
+    // Mobile menu
+    // -------------------------------------------------------
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // -------------------------------------------------------
+    // Scroll-reveal using IntersectionObserver
+    // -------------------------------------------------------
+    function initReveal() {
+      const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(el => obs.observe(el));
+    }
+    initReveal();
+
+    // -------------------------------------------------------
+    // Countdown timer (7 days from page load)
+    // -------------------------------------------------------
+    const endTime = new Date().getTime() + 7 * 24 * 60 * 60 * 1000;
+    function tick() {
+      const diff = endTime - new Date().getTime();
+      if (diff <= 0) return;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('tDays').textContent  = pad(d);
+      document.getElementById('tHours').textContent = pad(h);
+      document.getElementById('tMins').textContent  = pad(m);
+      document.getElementById('tSecs').textContent  = pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // -------------------------------------------------------
+    // Contact form — basic client-side validation + feedback
+    // -------------------------------------------------------
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const fname = document.getElementById('fname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!fname || !email) {
+        alert('Please fill in your name and email before sending.');
+        return;
+      }
+      const btn = this.querySelector('button[type="submit"]');
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = 'var(--accent-green)';
+      btn.style.color = '#fff';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = 'Send Message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.disabled = false;
+        this.reset();
+      }, 4000);
+    });
+
+    // -------------------------------------------------------
+    // Smooth scroll for all anchor links
+    // -------------------------------------------------------
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const offset = 80;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
